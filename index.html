@@ -13,7 +13,7 @@
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
             min-height: 100vh;
             display: flex;
             align-items: center;
@@ -24,6 +24,16 @@
             overflow: hidden;
             padding: 1rem;
             box-sizing: border-box;
+            animation: backgroundShift 10s ease-in-out infinite;
+        }
+
+        @keyframes backgroundShift {
+            0%, 100% {
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            }
+            50% {
+                background: linear-gradient(135deg, #f093fb 0%, #f5576c 50%, #4facfe 100%);
+            }
         }
 
         body::before {
@@ -146,7 +156,7 @@
             height: 120px;
             border-radius: 50%;
             margin: 0 auto 2rem;
-            background: linear-gradient(45deg, #667eea, #764ba2);
+            background: linear-gradient(45deg, #667eea, #764ba2, #f093fb);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -155,6 +165,16 @@
             box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
             transition: transform 0.3s ease;
             overflow: hidden;
+            animation: avatarPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes avatarPulse {
+            0%, 100% {
+                box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            }
+            50% {
+                box-shadow: 0 15px 40px rgba(240, 147, 251, 0.5), 0 0 20px rgba(240, 147, 251, 0.3);
+            }
         }
 
         .avatar-img {
@@ -171,11 +191,22 @@
         h1 {
             font-size: 2.5rem;
             margin-bottom: 0.5rem;
-            background: linear-gradient(45deg, #667eea, #764ba2);
+            background: linear-gradient(45deg, #667eea, #764ba2, #f093fb, #f5576c);
+            background-size: 300% 300%;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
             font-weight: 700;
+            animation: gradientShift 3s ease-in-out infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
         }
 
         .subtitle {
@@ -232,33 +263,52 @@
         }
 
         .social-link:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
         }
 
         .social-link.github:hover {
-            background: linear-gradient(45deg, #333, #24292e);
+            background: linear-gradient(45deg, #333, #24292e, #6f42c1);
             color: white;
+            box-shadow: 0 12px 30px rgba(51, 51, 51, 0.4);
         }
 
         .social-link.twitter:hover {
-            background: linear-gradient(45deg, #1da1f2, #0d8bd4);
+            background: linear-gradient(45deg, #1da1f2, #0d8bd4, #00acee);
             color: white;
+            box-shadow: 0 12px 30px rgba(29, 161, 242, 0.4);
         }
 
         .social-link.gallery:hover {
-            background: linear-gradient(45deg, #e1306c, #fd1d1d);
+            background: linear-gradient(45deg, #e1306c, #fd1d1d, #f77737);
             color: white;
+            box-shadow: 0 12px 30px rgba(225, 48, 108, 0.4);
         }
 
         .social-link.email:hover {
-            background: linear-gradient(45deg, #ea4335, #fbbc05);
+            background: linear-gradient(45deg, #ea4335, #fbbc05, #34a853);
             color: white;
+            box-shadow: 0 12px 30px rgba(234, 67, 53, 0.4);
         }
 
         .icon {
             margin-right: 0.5rem;
             font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .social-link:hover .icon {
+            transform: scale(1.2) rotate(5deg);
+            animation: iconBounce 0.6s ease-in-out;
+        }
+
+        @keyframes iconBounce {
+            0%, 100% {
+                transform: scale(1.2) rotate(5deg);
+            }
+            50% {
+                transform: scale(1.4) rotate(-5deg);
+            }
         }
 
         .footer {
@@ -320,7 +370,17 @@
         /* 暗色模式支持 */
         @media (prefers-color-scheme: dark) {
             body:not(.light-theme) {
-                background: linear-gradient(135deg, #2d3748 0%, #4a5568 100%);
+                background: linear-gradient(135deg, #2d3748 0%, #4a5568 50%, #553c9a 100%);
+                animation: darkBackgroundShift 10s ease-in-out infinite;
+            }
+
+            @keyframes darkBackgroundShift {
+                0%, 100% {
+                    background: linear-gradient(135deg, #2d3748 0%, #4a5568 50%, #553c9a 100%);
+                }
+                50% {
+                    background: linear-gradient(135deg, #553c9a 0%, #7c3aed 50%, #2d3748 100%);
+                }
             }
 
             body:not(.light-theme)::before {
@@ -366,7 +426,17 @@
 
         /* 手动暗色主题 */
         body.dark-theme {
-            background: linear-gradient(135deg, #2d3748 0%, #4a5568 100%);
+            background: linear-gradient(135deg, #2d3748 0%, #4a5568 50%, #553c9a 100%);
+            animation: darkBackgroundShift 10s ease-in-out infinite;
+        }
+
+        @keyframes darkBackgroundShift {
+            0%, 100% {
+                background: linear-gradient(135deg, #2d3748 0%, #4a5568 50%, #553c9a 100%);
+            }
+            50% {
+                background: linear-gradient(135deg, #553c9a 0%, #7c3aed 50%, #2d3748 100%);
+            }
         }
 
         body.dark-theme::before {
@@ -421,32 +491,32 @@
         </div>
         
         <h1>Ray</h1>
-        <p class="subtitle">欢迎来到我的个人空间</p>
+        <p class="subtitle">Full of Passion • 充满激情的创造者</p>
         
         <div class="social-links">
             <a href="https://github.com/betteray" class="social-link github" target="_blank" rel="noopener">
-                <span class="icon">🐙</span>
+                <span class="icon">🚀</span>
                 GitHub
             </a>
             
             <a href="https://twitter.com/henrayluo" class="social-link twitter" target="_blank" rel="noopener">
-                <span class="icon">🐦</span>
+                <span class="icon">💭</span>
                 Twitter
             </a>
             
             <a href="https://gallery.icatfish.me" class="social-link gallery">
-                <span class="icon">📸</span>
+                <span class="icon">🎨</span>
                 个人相册
             </a>
             
             <a href="mailto:henrayluo@gmail.com" class="social-link email">
-                <span class="icon">✉️</span>
+                <span class="icon">⚡</span>
                 联系我
             </a>
         </div>
         
         <div class="footer">
-            <p>© 2025 Ray. Made with ❤️</p>
+            <p>© 2025 Ray. Made with 🔥 Passion & ❤️ Love</p>
         </div>
     </div>
 
